@@ -38,6 +38,9 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 .srow b{color:var(--ink);font-weight:700}
 .crowd{margin-left:auto;font-weight:700;font-size:12px;padding:3px 8px;border-radius:99px}
 .crowd.busy{background:var(--no-soft);color:var(--no)} .crowd.norm{background:var(--soft);color:var(--sub)} .crowd.calm{background:var(--go-soft);color:var(--go)}
+.hbtns{display:flex;gap:7px;align-items:center}.refresh{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--ink)}
+.refresh svg{width:16px;height:16px}.refresh.spin svg{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.srow .crowd{margin-left:auto}
 .q2{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:14px}
 .q2 b{font-weight:800}
 .warn{background:var(--mid-soft);color:#7a4a00;border-radius:10px;padding:9px 12px;font-size:13px;margin-bottom:10px;display:none}
@@ -125,7 +128,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
       <div class="mark"><svg viewBox="0 0 20 20"><path d="M8 3h4v5h5v4h-5v5H8v-5H3V8h5z" fill="#fff"/></svg></div>
       <div><h1>골든아워</h1><small>GOLDEN HOUR</small></div>
     </div>
-    <button class="why" id="whyBtn">근거 보기</button>
+    <div class="hbtns"><button class="refresh" id="refreshBtn" aria-label="새로고침"><svg viewBox="0 0 16 16"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="why" id="whyBtn">근거 보기</button></div>
   </header>
 
   <div class="warn" id="warn"></div>
@@ -446,7 +449,9 @@ async function compute(){
 setOrigin(DEMO,"· 위치 확인 중");
 locate();
 compute();
-setInterval(compute, 5*60e3);   // 5분마다 새로 받기
+setInterval(compute, 5*60e3);
+$("refreshBtn").onclick = async () => { const b=$("refreshBtn"); if(b.classList.contains("spin")) return;
+  b.classList.add("spin"); try { await compute(); } finally { setTimeout(()=>b.classList.remove("spin"),400); } };   // 5분마다 새로 받기
 })();
 </script>
 </body>
