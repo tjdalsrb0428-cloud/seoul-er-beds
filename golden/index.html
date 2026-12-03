@@ -70,10 +70,11 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 .light .pct{margin-left:auto;font-size:13px;font-weight:700;opacity:.9}
 .now{font-size:13px;color:var(--sub);margin-top:8px}
 .now b{color:var(--ink)}
-.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:7px;margin-top:11px}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:11px}
 .acts a,.acts button{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:11px;font-size:14px;font-weight:700;border:1px solid var(--line);white-space:nowrap}
 .acts svg{width:16px;height:16px}
-.acts .full{background:var(--red);color:#fff;border-color:var(--red)}
+.acts .full{grid-column:1/-1;height:38px;font-size:13.5px;color:var(--sub);background:var(--soft);border-color:var(--soft)}
+.acts a.call{background:var(--red);color:#fff;border-color:var(--red)}
 .more{width:100%;padding:12px;font-size:14px;font-weight:600;color:var(--sub);border:1px dashed var(--line);border-radius:12px}
 .foot{font-size:11px;color:var(--mute);text-align:center;margin-top:18px;line-height:1.6}
 
@@ -336,9 +337,9 @@ function render(){
       <div class="light ${cls}"><i></i>${txt}<span class="pct">도착 때 ${pct(r.P)}%</span></div>
       <div class="now">${now}</div>
       <div class="acts">
-        <a href="tel:${h.tel}">${ico.tel}전화</a>
+        <a class="call" href="tel:${h.tel}">${ico.tel}전화</a>
         <a href="${navUrl(h)}" target="_blank" rel="noopener">${ico.nav}길찾기</a>
-        <button class="full" data-j="${r.j}">만실이었어요</button>
+        <button class="full" data-j="${r.j}">도착했는데 만실이면?</button>
       </div></article>`;
   }).join("") + (SHOW<RANK.length ? `<button class="more" id="moreBtn">병원 더 보기</button>` : "");
   const mb=$("moreBtn"); if(mb) mb.onclick=()=>{ SHOW=RANK.length; render(); };
@@ -379,8 +380,8 @@ function openFull(j){
   const wait = interp(M.q3.S, M.q3.wait, sMin);
   const alt = rankFrom(h.lat, h.lon, new Set([j]), 8)[0], nh=H[alt.j];
   const moveBetter = alt.ET < wait;
-  openSheet(`<h2>${h.name} 만실</h2>
-    <p class="lead">${sMin>0?`데이터상 이미 <b>${sMin}분째</b> 만실이에요. 만실은 오래될수록 더 오래 가요.`:`방금 만실이 됐다고 보고 계산했어요.`}</p>
+  openSheet(`<h2>${h.name}이(가) 만실이면</h2>
+    <p class="lead">${sMin>0?`데이터상 이미 <b>${sMin}분째</b> 만실이에요. 만실은 오래될수록 더 오래 가요.`:`도착해서 만실로 거절당했을 때, 기다릴지 옮길지 판정해요.`}</p>
     <div class="verdict"><small>판정</small><b>${moveBetter?"기다리지 말고 옮기세요":"이곳에서 기다리는 게 나아요"}</b></div>
     <div class="vs">
       <div class="${moveBetter?"":"win"}"><span>여기서 기다리기</span><b>평균 ${fmtMin(wait)}</b><p>지난 두 달, 만실 ${sMin}분째였던 경우 풀리기까지 남은 시간 평균</p></div>
