@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  actions: write          # 끝날 때 다음 수집을 스스로 시작하려고
 
 concurrency:
   group: collect
@@ -54,3 +55,11 @@ jobs:
             # 다음 5분 정각(00, 05, 10, ...)까지 대기
             sleep $(( 300 - $(date +%s) % 300 ))
           done
+
+      # cron 예약은 몇 시간씩 밀려서 공백이 생김 → 끝나면 바로 다음 실행을 직접 시작 (계속 수집)
+      # 멈추려면 Actions 탭 → collect-er-beds → Disable workflow
+      - name: Start next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run collect.yml --ref main
