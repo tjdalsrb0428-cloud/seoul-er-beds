@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex, nofollow">
+<title>골든아워</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#ffffff; --soft:#f6f6f7; --line:#e7e7ea; --ink:#16171a; --sub:#5f6168; --mute:#9a9ca3;
+  --red:#d7261e; --red-soft:#fdecea;
+  --go:#14883e; --go-soft:#e7f5ec; --mid:#c77700; --mid-soft:#fdf3e1; --no:#c0262d; --no-soft:#fbe9ea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 40px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* 머리 */
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 12px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--red);display:grid;place-items:center}
+.mark svg{width:20px;height:20px}
+.brand h1{font-size:21px;font-weight:800;letter-spacing:-.4px;line-height:1.1}
+.brand small{display:block;font-size:10px;font-weight:700;letter-spacing:2.6px;color:var(--red);margin-top:2px}
+.why{font-size:13px;font-weight:600;color:var(--sub);padding:7px 11px;border:1px solid var(--line);border-radius:99px}
+
+/* 상태 */
+.status{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.srow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--go);flex:none}
+.dot.stat{background:var(--mid)}
+.srow b{color:var(--ink);font-weight:700}
+.crowd{margin-left:auto;font-weight:700;font-size:12px;padding:3px 8px;border-radius:99px}
+.crowd.busy{background:var(--no-soft);color:var(--no)} .crowd.norm{background:var(--soft);color:var(--sub)} .crowd.calm{background:var(--go-soft);color:var(--go)}
+.q2{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:14px}
+.q2 b{font-weight:800}
+.warn{background:var(--mid-soft);color:#7a4a00;border-radius:10px;padding:9px 12px;font-size:13px;margin-bottom:10px;display:none}
+
+.loc{display:flex;align-items:center;gap:8px;margin:4px 0 12px;font-size:14px}
+.loc svg{width:16px;height:16px;flex:none}
+.loc .where{font-weight:700}
+.loc .note{color:var(--mute);font-size:12px}
+.loc button{margin-left:auto;font-size:13px;font-weight:600;color:var(--red)}
+
+/* 카드 */
+.card{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:#fff}
+.card.top{border:2px solid var(--ink)}
+.chead{display:flex;align-items:flex-start;gap:10px}
+.rank{font-size:13px;font-weight:800;color:#fff;background:var(--ink);border-radius:7px;min-width:24px;height:24px;display:grid;place-items:center;flex:none;margin-top:1px}
+.card:not(.top) .rank{background:var(--soft);color:var(--sub)}
+.name{font-size:17px;font-weight:800;letter-spacing:-.3px;line-height:1.25}
+.meta{font-size:13px;color:var(--sub);margin-top:2px}
+.et{margin-left:auto;text-align:right;flex:none}
+.et b{display:block;font-size:24px;font-weight:800;letter-spacing:-.5px;line-height:1}
+.et span{font-size:11px;color:var(--mute)}
+.light{display:flex;align-items:center;gap:8px;margin-top:11px;padding:9px 11px;border-radius:11px;font-size:14px;font-weight:600}
+.light i{width:12px;height:12px;border-radius:50%;flex:none}
+.light.go{background:var(--go-soft);color:var(--go)} .light.go i{background:var(--go)}
+.light.mid{background:var(--mid-soft);color:var(--mid)} .light.mid i{background:var(--mid)}
+.light.no{background:var(--no-soft);color:var(--no)} .light.no i{background:var(--no)}
+.light .pct{margin-left:auto;font-size:13px;font-weight:700;opacity:.9}
+.now{font-size:13px;color:var(--sub);margin-top:8px}
+.now b{color:var(--ink)}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:7px;margin-top:11px}
+.acts a,.acts button{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:11px;font-size:14px;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+.acts svg{width:16px;height:16px}
+.acts .full{background:var(--red);color:#fff;border-color:var(--red)}
+.more{width:100%;padding:12px;font-size:14px;font-weight:600;color:var(--sub);border:1px dashed var(--line);border-radius:12px}
+.foot{font-size:11px;color:var(--mute);text-align:center;margin-top:18px;line-height:1.6}
+
+/* 시트 */
+.scrim{position:fixed;inset:0;background:rgba(20,20,24,.42);display:none;z-index:10}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;z-index:11;
+  transform:translateY(105%);transition:transform .22s ease;padding:8px 0 calc(24px + env(safe-area-inset-bottom))}
+.sheet.on{transform:none}
+.sheet .in{max-width:480px;margin:0 auto;padding:0 18px}
+.grab{width:40px;height:4px;border-radius:9px;background:var(--line);margin:4px auto 14px}
+.sheet h2{font-size:19px;font-weight:800;letter-spacing:-.3px;margin-bottom:4px}
+.sheet .lead{font-size:13px;color:var(--sub);margin-bottom:14px}
+.close{display:block;width:100%;height:48px;border-radius:12px;background:var(--soft);font-weight:700;margin-top:16px}
+
+.verdict{border-radius:14px;padding:16px;background:var(--ink);color:#fff;margin-bottom:12px}
+.verdict small{font-size:12px;opacity:.7}
+.verdict b{display:block;font-size:22px;font-weight:800;margin-top:2px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vs div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.vs div.win{border:2px solid var(--go)}
+.vs span{font-size:12px;color:var(--sub)}
+.vs b{display:block;font-size:22px;font-weight:800;margin-top:2px}
+.vs p{font-size:12px;color:var(--sub);margin-top:4px}
+.go-next{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:50px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;margin-top:12px}
+.go-next svg{width:18px;height:18px}
+
+.gu{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.gu button{height:44px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:600}
+.gu button.on{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.gps{width:100%;height:46px;border-radius:12px;border:1px solid var(--ink);font-weight:700;margin-bottom:12px}
+
+.why-item{padding:13px 0;border-top:1px solid var(--line)}
+.why-item:first-of-type{border-top:0;padding-top:4px}
+.why-item h3{font-size:15px;font-weight:800;margin-bottom:5px}
+.why-item p{font-size:13.5px;color:#34363c}
+.why-item .eq{font-size:12.5px;color:var(--sub);background:var(--soft);border-radius:8px;padding:8px 10px;margin-top:7px;font-variant-numeric:tabular-nums}
+.bars{margin-top:8px;display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
+.bar div{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.bar div i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--mute)}
+.bar.hl div i{background:var(--go)} .bar.hl{color:var(--ink);font-weight:700}
+.bar b{text-align:right;font-weight:700;color:var(--ink)}
+
+.skeleton{height:150px;border-radius:16px;background:var(--soft);margin-bottom:10px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.55}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="mark"><svg viewBox="0 0 20 20"><path d="M8 3h4v5h5v4h-5v5H8v-5H3V8h5z" fill="#fff"/></svg></div>
+      <div><h1>골든아워</h1><small>GOLDEN HOUR</small></div>
+    </div>
+    <button class="why" id="whyBtn">근거 보기</button>
+  </header>
+
+  <div class="warn" id="warn"></div>
+
+  <section class="status" id="status">
+    <div class="srow"><span class="dot" id="dot"></span><span id="fresh">데이터 불러오는 중…</span><span class="crowd norm" id="crowd">—</span></div>
+    <div class="q2" id="q2">&nbsp;</div>
+  </section>
+
+  <div class="loc">
+    <svg viewBox="0 0 16 16"><path d="M8 1.5a4.8 4.8 0 0 0-4.8 4.8c0 3.6 4.8 8.2 4.8 8.2s4.8-4.6 4.8-8.2A4.8 4.8 0 0 0 8 1.5zm0 6.6a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z" fill="#d7261e"/></svg>
+    <span class="where" id="where">위치 확인 중</span><span class="note" id="whereNote"></span>
+    <button id="locBtn">바꾸기</button>
+  </div>
+
+  <main id="list"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></main>
+
+  <p class="foot">서울 응급실 50곳 · 확률 및 랜덤변수 텀프로젝트 시연용<br>실제 이송 결정은 구급상황관리센터 지시를 따르세요</p>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+
+<script src="model.js"></script>
+<script>
+(() => {
+const M = window.MODEL;
+const REPO_RAW = "https://raw.githubusercontent.com/tjdalsrb0428-cloud/seoul-er-beds/main/data/";
+const STALE_MIN = 30;                 // 이보다 오래된 데이터면 통계 모드
+const STEP = M.step_min, HAND = M.handling_min, HORIZON = 30;   // 30칸 = 150분까지 계산
+const DEMO = {name:"서울역", lat:37.5547, lon:126.9707};
+const GU = [["종로구",37.5735,126.979],["중구",37.5641,126.9979],["용산구",37.5324,126.99],["성동구",37.5634,127.0369],["광진구",37.5385,127.0823],
+  ["동대문구",37.5744,127.04],["중랑구",37.6066,127.0927],["성북구",37.5894,127.0167],["강북구",37.6396,127.0257],["도봉구",37.6688,127.0471],
+  ["노원구",37.6542,127.0568],["은평구",37.6027,126.9291],["서대문구",37.5791,126.9368],["마포구",37.5663,126.9019],["양천구",37.517,126.8664],
+  ["강서구",37.5509,126.8495],["구로구",37.4955,126.8875],["금천구",37.4569,126.8955],["영등포구",37.5264,126.8962],["동작구",37.5124,126.9393],
+  ["관악구",37.4784,126.9516],["서초구",37.4837,127.0324],["강남구",37.5172,127.0473],["송파구",37.5145,127.1059],["강동구",37.5301,127.1238]];
+const H = M.H, NH = H.length;
+const $ = id => document.getElementById(id);
+
+/* ---------- 시간 (항상 한국 시각) ---------- */
+function kstParts(d = new Date()){
+  const k = new Date(d.getTime() + 9*3600e3);
+  return {y:k.getUTCFullYear(), mo:k.getUTCMonth()+1, d:k.getUTCDate(), h:k.getUTCHours(), mi:k.getUTCMinutes(), dow:(k.getUTCDay()+6)%7};
+}
+const pad = x => String(x).padStart(2,"0");
+const dateStr = p => `${p.y}-${pad(p.mo)}-${pad(p.d)}`;
+function kstFromStr(s){ return new Date(s.replace(" ","T")+"+09:00"); }   // "2026-12-03 14:05:33"
+
+/* ---------- 거리·이동시간 (직선 × 1.3 ÷ 30km/h) ---------- */
+function km(a1,o1,a2,o2){
+  const R=6371, r=Math.PI/180, da=(a2-a1)*r, dn=(o2-o1)*r;
+  const x=Math.sin(da/2)**2+Math.cos(a1*r)*Math.cos(a2*r)*Math.sin(dn/2)**2;
+  return 2*R*Math.asin(Math.sqrt(x));
+}
+const travel = k => k*M.road_factor/M.speed_kmh*60;
+
+/* ---------- 확률 도구 ---------- */
+function poisPmf(lam, kmax){ const a=new Float64Array(kmax+1); a[0]=Math.exp(-lam); for(let k=1;k<=kmax;k++) a[k]=a[k-1]*lam/k; return a; }
+function poisTail(n, lam){ const a=poisPmf(lam, n); let s=0; for(let k=0;k<n;k++) s+=a[k]; return Math.max(0,1-s); }   // P[O >= n]
+const OMAX = Math.max(...H.map(h=>h.n)) + 45;
+const BIN = (() => {   // BIN[O][x] = P[Binomial(O,q) = x]
+  const q=M.q, t=[];
+  for(let O=0;O<=OMAX;O++){ const r=new Float64Array(O+1); r[0]=Math.pow(1-q,O); for(let x=1;x<=O;x++) r[x]=r[x-1]*(O-x+1)/x*q/(1-q); t.push(r); }
+  return t;
+})();
+
+/* 오늘 혼잡도 L: 사전 N(1, σ²) × 지금 만실 여부 (L 이 주어지면 병원끼리 독립) → Bayes */
+function posteriorL(state, slot){
+  const grid=[]; for(let L=0.55;L<=1.651;L+=0.05) grid.push(+L.toFixed(2));
+  let logw = grid.map(L => -((L-1)**2)/(2*M.sigma**2));
+  if(state){
+    grid.forEach((L,g)=>{
+      for(let i=0;i<NH;i++){
+        const s=state[i]; if(!s) continue;
+        const pf=Math.min(Math.max(poisTail(H[i].n, H[i].m[slot]*L),1e-6),1-1e-6);
+        logw[g]+= s.B<=0 ? Math.log(pf) : Math.log(1-pf);
+      }
+    });
+  }
+  const mx=Math.max(...logw); let w=logw.map(x=>Math.exp(x-mx)); const S=w.reduce((a,b)=>a+b,0); w=w.map(x=>x/S);
+  const mean=grid.reduce((a,L,g)=>a+L*w[g],0);
+  const nodes=grid.map((L,g)=>({L,w:w[g]})).filter(x=>x.w>0.01); const S2=nodes.reduce((a,b)=>a+b.w,0); nodes.forEach(x=>x.w/=S2);
+  return {mean, nodes};
+}
+
+/* 병원 i 의 '지금부터 k칸 뒤 빈 자리 있을 확률' (엔진: 도착 Poisson(λL), 퇴실 Binomial(O,q)) */
+function availCurve(i, s, L, t0){
+  const h=H[i], n=h.n, top=Math.min(OMAX, n+45);
+  let d=new Float64Array(top+1);
+  if(s && s.B>0){ d[Math.max(0, n-Math.min(s.B,n))]=1; }
+  else {
+    const p=poisPmf(h.m[slotAt(t0)]*L, top); let S=0;
+    for(let O=(s?n:0);O<=top;O++){ d[O]=p[O]; S+=p[O]; }     // 만실이면 O ≥ n 으로 자름
+    if(S<=0){ d[n]=1; S=1; } for(let O=0;O<=top;O++) d[O]/=S;
+  }
+  const out=new Float64Array(HORIZON+1);
+  const av = dd => { let a=0; for(let O=0;O<n;O++) a+=dd[O]; return a; };
+  out[0]=av(d);
+  for(let k=1;k<=HORIZON;k++){
+    const e=new Float64Array(top+1);
+    for(let O=0;O<=top;O++){ const v=d[O]; if(v<1e-12) continue; const b=BIN[O]; for(let x=0;x<=O;x++) e[O-x]+=v*b[x]; }
+    const lam=q_lam(h, slotAt(t0+k*STEP*60e3))*L, pp=poisPmf(lam, 12), f=new Float64Array(top+1);
+    for(let O=0;O<=top;O++){ const v=e[O]; if(v<1e-12) continue; for(let a=0;a<=12;a++) f[Math.min(top,O+a)]+=v*pp[a]; }
+    d=f; out[k]=av(d);
+  }
+  return out;
+}
+const q_lam = (h, s) => M.q*h.m[s];
+const slotAt = ms => Math.floor(kstParts(new Date(ms)).h/6);
+
+/* ---------- 실시간 데이터 ---------- */
+async function fetchDay(ds){
+  const r = await fetch(REPO_RAW + ds + ".csv?t=" + Date.now(), {cache:"no-store"});
+  if(!r.ok) throw new Error(r.status);
+  return r.text();
+}
+function parseCsv(txt){
+  const idx = new Map(H.map((h,i)=>[h.hpid,i]));
+  const lines = txt.replace(/^﻿/,"").trim().split(/\r?\n/);
+  const head = lines[0].split(","), cT=head.indexOf("collected_at"), cH=head.indexOf("hpid"), cB=head.indexOf("hvec");
+  const byT = new Map();
+  for(let k=1;k<lines.length;k++){
+    const c = lines[k].split(","); const i = idx.get(c[cH]); if(i===undefined) continue;
+    const t = c[cT].slice(0,16); const B = parseInt(c[cB]); if(isNaN(B)) continue;
+    if(!byT.has(t)) byT.set(t, new Map()); byT.get(t).set(i, B);
+  }
+  return [...byT.entries()].sort((a,b)=>a[0]<b[0]?-1:1);
+}
+async function loadLive(){
+  const p = kstParts(); let rows = [];
+  try { rows = parseCsv(await fetchDay(dateStr(p))); } catch(e) {}
+  if(rows.length < 6){   // 자정 직후면 어제 것도
+    try { const y = kstParts(new Date(Date.now()-864e5)); rows = parseCsv(await fetchDay(dateStr(y))).concat(rows); } catch(e) {}
+  }
+  if(!rows.length) return null;
+  const [lastT, snap] = rows[rows.length-1];
+  const state = new Array(NH).fill(null);
+  for(const [i,B] of snap) state[i] = {B, fullMin:0};
+  for(let i=0;i<NH;i++){          // 만실 몇 분째인지: 뒤에서부터 연속 만실 칸 세기
+    if(!state[i] || state[i].B>0) continue;
+    let k = rows.length-1, first = lastT;
+    while(k>=0){ const v = rows[k][1].get(i); if(v===undefined || v>0) break; first = rows[k][0]; k--; }
+    state[i].fullMin = Math.round((kstFromStr(lastT) - kstFromStr(first))/60e3);
+  }
+  return {lastT, state};
+}
+
+/* ---------- 예상 총 소요시간 E[T] ---------- */
+// 병원 j 로 가서 자리 있으면 끝, 없으면 확인 5분 + 거기서 다시 최선의 선택.  깊이 3 이후는 실제 데이터의 '옮기기' 평균으로 마감.
+let CURVES = null, POST = null, LIVE = null, T0 = 0, MODE = "live";
+const TERM = M.q3.move[0];
+function availAt(g, j, tmin){ const c=CURVES[g][j]; return c[Math.min(HORIZON, Math.round(tmin/STEP))]; }
+function nearest(lat, lon, skip, k){
+  const a=[]; for(let j=0;j<NH;j++){ if(skip.has(j)) continue; a.push([travel(km(lat,lon,H[j].lat,H[j].lon)), j]); }
+  return a.sort((x,y)=>x[0]-y[0]).slice(0,k);
+}
+function bestFrom(g, lat, lon, tmin, visited, depth){
+  if(depth===0) return TERM;
+  let best=Infinity;
+  for(const [tt,j] of nearest(lat,lon,visited,5)){
+    const a=availAt(g,j,tmin+tt); if(tt>=best) break;
+    const v=new Set(visited); v.add(j);
+    const c=tt+(1-a)*(HAND+bestFrom(g,H[j].lat,H[j].lon,tmin+tt+HAND,v,depth-1));
+    if(c<best) best=c;
+  }
+  return best;
+}
+function rankFrom(lat, lon, visited = new Set(), k = 10){
+  const cand = nearest(lat, lon, visited, k);
+  return cand.map(([tt,j]) => {
+    let ET=0, P=0;
+    POST.nodes.forEach((nd,g)=>{
+      const a=availAt(g,j,tt); const v=new Set(visited); v.add(j);
+      ET += nd.w*(tt+(1-a)*(HAND+bestFrom(g,H[j].lat,H[j].lon,tt+HAND,v,2)));
+      P  += nd.w*a;
+    });
+    return {j, tt, ET, P, dist:km(lat,lon,H[j].lat,H[j].lon)};
+  }).sort((a,b)=>a.ET-b.ET);
+}
+
+/* ---------- 화면 ---------- */
+let ORIGIN = null, SHOW = 3, RANK = [];
+const light = P => P>=0.8 ? ["go","자리 있을 가능성 높음"] : P>=0.5 ? ["mid","만실일 수도 있음"] : ["no","만실 가능성 높음"];
+const pct = x => Math.min(99, Math.max(1, Math.round(x*100)));
+const fmtMin = x => x<1 ? "1분 미만" : x>=100 ? Math.round(x)+"분" : Math.round(x)+"분";
+const ico = {
+  tel:'<svg viewBox="0 0 16 16"><path d="M4.2 1.8l2 2.6-1.3 1.6a8.6 8.6 0 0 0 5 5l1.6-1.3 2.6 2-1.1 2.2C7.5 14 2 8.5 2 2.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  nav:'<svg viewBox="0 0 16 16"><path d="M14 2L2 7.2l5 1.8 1.8 5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+};
+const navUrl = h => `https://map.kakao.com/link/to/${encodeURIComponent(h.name)},${h.lat},${h.lon}`;
+
+function render(){
+  RANK = rankFrom(ORIGIN.lat, ORIGIN.lon);
+  const top = RANK[0];
+  $("q2").innerHTML = `1순위에서 바로 들어갈 확률 <b>${pct(top.P)}%</b> · 2곳 이상 돌 확률 <b>${100-pct(top.P)}%</b>`;
+  $("list").innerHTML = RANK.slice(0,SHOW).map((r,k)=>{
+    const h=H[r.j], s=LIVE&&LIVE.state[r.j], [cls,txt]=light(r.P);
+    const now = MODE!=="live" || !s ? `지금 상태 <b>정보 없음</b> · 평소 통계로 계산`
+      : s.B>0 ? `지금 빈 자리 <b>${s.B}</b> / ${h.n}`
+      : s.fullMin>0 ? `지금 <b>만실 ${s.fullMin}분째</b>` : `지금 <b>방금 만실</b>`;
+    return `<article class="card${k===0?" top":""}">
+      <div class="chead"><span class="rank">${k+1}</span>
+        <div><div class="name">${h.name}</div><div class="meta">${r.dist.toFixed(1)}km · 약 ${fmtMin(r.tt)} (추정)</div></div>
+        <div class="et"><b>${fmtMin(r.ET)}</b><span>병상까지 예상</span></div></div>
+      <div class="light ${cls}"><i></i>${txt}<span class="pct">도착 때 ${pct(r.P)}%</span></div>
+      <div class="now">${now}</div>
+      <div class="acts">
+        <a href="tel:${h.tel}">${ico.tel}전화</a>
+        <a href="${navUrl(h)}" target="_blank" rel="noopener">${ico.nav}길찾기</a>
+        <button class="full" data-j="${r.j}">만실이었어요</button>
+      </div></article>`;
+  }).join("") + (SHOW<RANK.length ? `<button class="more" id="moreBtn">병원 더 보기</button>` : "");
+  const mb=$("moreBtn"); if(mb) mb.onclick=()=>{ SHOW=RANK.length; render(); };
+  document.querySelectorAll("button.full").forEach(b=>b.onclick=()=>openFull(+b.dataset.j));
+}
+
+function renderStatus(){
+  const p = kstParts(), days="월화수목금토일";
+  if(MODE==="live"){
+    const age = Math.round((Date.now()-kstFromStr(LIVE.lastT))/60e3);
+    $("dot").className="dot"; $("fresh").innerHTML=`실시간 · <b>${age<=1?"방금":age+"분 전"}</b> 갱신`;
+    $("warn").style.display="none";
+  } else {
+    $("dot").className="dot stat";
+    $("fresh").innerHTML=`<b>통계 모드</b> · ${days[p.dow]} ${p.h}시 평소 기준`;
+    $("warn").style.display="block";
+    $("warn").textContent = LIVE ? `실시간 수집이 ${LIVE.lastT.slice(11)} 이후 끊겨서, 이 요일·시간대의 평소 통계로 계산하고 있어요.`
+                                 : `실시간 데이터를 못 받아서, 이 요일·시간대의 평소 통계로 계산하고 있어요.`;
+  }
+  const L = POST.mean, el=$("crowd");
+  if(MODE!=="live"){ el.className="crowd norm"; el.textContent="혼잡도 평소 가정"; }
+  else if(L>=1.08){ el.className="crowd busy"; el.textContent="평소보다 붐빔"; }
+  else if(L<=0.92){ el.className="crowd calm"; el.textContent="평소보다 한가"; }
+  else { el.className="crowd norm"; el.textContent="평소 수준"; }
+}
+
+/* ---------- 시트 ---------- */
+function openSheet(html){ $("sheetIn").innerHTML='<div class="grab"></div>'+html+'<button class="close" id="closeBtn">닫기</button>';
+  $("scrim").style.display="block"; requestAnimationFrame(()=>$("sheet").classList.add("on")); $("closeBtn").onclick=closeSheet; }
+function closeSheet(){ $("sheet").classList.remove("on"); $("scrim").style.display="none"; }
+$("scrim").onclick=closeSheet;
+
+function interp(xs, ys, x){ if(x<=xs[0]) return ys[0]; for(let k=1;k<xs.length;k++) if(x<=xs[k]) return ys[k-1]+(ys[k]-ys[k-1])*(x-xs[k-1])/(xs[k]-xs[k-1]); return ys[ys.length-1]; }
+
+function openFull(j){
+  const h=H[j], s=LIVE&&LIVE.state[j];
+  const sMin = MODE==="live" && s && s.B<=0 ? s.fullMin : 0;
+  const wait = interp(M.q3.S, M.q3.wait, sMin);
+  const alt = rankFrom(h.lat, h.lon, new Set([j]), 8)[0], nh=H[alt.j];
+  const moveBetter = alt.ET < wait;
+  openSheet(`<h2>${h.name} 만실</h2>
+    <p class="lead">${sMin>0?`데이터상 이미 <b>${sMin}분째</b> 만실이에요. 만실은 오래될수록 더 오래 가요.`:`방금 만실이 됐다고 보고 계산했어요.`}</p>
+    <div class="verdict"><small>판정</small><b>${moveBetter?"기다리지 말고 옮기세요":"이곳에서 기다리는 게 나아요"}</b></div>
+    <div class="vs">
+      <div class="${moveBetter?"":"win"}"><span>여기서 기다리기</span><b>평균 ${fmtMin(wait)}</b><p>지난 두 달, 만실 ${sMin}분째였던 경우 풀리기까지 남은 시간 평균</p></div>
+      <div class="${moveBetter?"win":""}"><span>옮기기</span><b>약 ${fmtMin(alt.ET)}</b><p>${nh.name}까지 ${fmtMin(alt.tt)}, 거기도 만실일 경우까지 포함</p></div>
+    </div>
+    <a class="go-next" href="${navUrl(nh)}" target="_blank" rel="noopener">${ico.nav}${nh.name}(으)로 길찾기</a>`);
+}
+
+function openWhy(){
+  const c=M.check, st=c.strategy_busy, mx=Math.max(st["nearest+wait"],st["nearest+move"],st["info B>=1"]);
+  const bar=(lab,v,hl)=>`<div class="bar${hl?" hl":""}"><span>${lab}</span><div><i style="width:${v/mx*100}%"></i></div><b>${v}분</b></div>`;
+  openSheet(`<h2>이 앱이 계산하는 방법</h2>
+  <p class="lead">${M.period.slice(0,10)} ~ ${M.period.slice(22,32)} 서울 응급실 ${M.hospitals}곳 ${M.rows.toLocaleString()}건 (공공데이터포털 응급의료기관 실시간 가용병상 API, 5분 간격 수집)</p>
+  <div class="why-item"><h3>1. 가까운 순이 아니라 '예상 총 소요시간' 순</h3>
+    <p>가까워도 만실이면 다음 병원까지 가야 해요. 그래서 만실일 경우의 재이동까지 넣은 <b>E[T]</b>로 순위를 매겨요. 실제 데이터로 다시 돌려 보면, 붐비는 시간에 병상까지 걸린 평균 시간은:</p>
+    <div class="bars">${bar("가까운 곳 + 기다리기",st["nearest+wait"])}${bar("가까운 곳 + 옮기기",st["nearest+move"])}${bar("실시간 보고 고르기",st["info B>=1"],1)}</div>
+    <div class="eq">E[T] = travel + P(만실) × (확인 5분 + 다음 병원에서의 E[T])</div></div>
+  <div class="why-item"><h3>2. '도착 때 자리 있을 확률'</h3>
+    <p>지금 빈 자리 수에서 출발해, 5분마다 새 환자 ~ <b>Poisson(λL)</b>, 누운 환자 각자 확률 <b>q = ${M.q}</b>로 퇴실(<b>Binomial</b>)하는 우리 모델을 도착 시각까지 계산해요. 11월 데이터로 검증: 지금 1자리 남은 병원이 15분 뒤 만실일 확률 실제 ${Math.round(c.q1_b1[0]*100)}% / 모델 ${Math.round(c.q1_b1[1]*100)}% → 모델이 살짝 낙관적이에요.</p></div>
+  <div class="why-item"><h3>3. 오늘 혼잡도 L (Bayes)</h3>
+    <p>혼잡도 <b>L ~ N(1, ${M.sigma}²)</b>이 주어지면 병원끼리 만실 여부가 독립(<b>conditional independence</b>)이라고 보고, 지금 만실인 병원 수로 오늘의 L을 추정해요. 지금 추정값 <b>L ≈ ${POST.mean.toFixed(2)}</b>${MODE!=="live"?" (통계 모드라 평소값)":""}.</p></div>
+  <div class="why-item"><h3>4. 기다릴까 옮길까</h3>
+    <p>만실은 오래될수록 더 오래 가요 (<b>memoryless</b>가 아님). 실제 데이터에서 만실 0분째 → 남은 평균 ${Math.round(M.q3.wait[0])}분, 120분째 → ${Math.round(M.q3.wait[M.q3.wait.length-1])}분. 이 표와 옮겼을 때의 E[T]를 비교해요.</p></div>
+  <div class="why-item"><h3>한계</h3>
+    <p>· 이동시간은 직선거리 × ${M.road_factor} ÷ 시속 ${M.speed_kmh}km 추정이에요. 실제 도로 길찾기 API는 인증키가 필요하고 대부분 유료라 쓰지 않았어요.<br>
+    · 병상만 보고 의료진(배후진료)은 반영 못 해서 확률은 낙관적인 상한이에요.<br>
+    · 수집이 ${STALE_MIN}분 넘게 끊기면 자동으로 요일·시간대 평소 통계로 계산해요.</p></div>`);
+}
+$("whyBtn").onclick=openWhy;
+
+function openLoc(){
+  openSheet(`<h2>출발 위치</h2><p class="lead">구를 고르면 구청 위치에서 출발한다고 계산해요.</p>
+    <button class="gps" id="gpsBtn">현재 위치(GPS) 다시 잡기</button>
+    <div class="gu">${GU.map((g,k)=>`<button data-k="${k}" class="${ORIGIN.name===g[0]?"on":""}">${g[0]}</button>`).join("")}</div>`);
+  document.querySelectorAll(".gu button").forEach(b=>b.onclick=()=>{ const g=GU[+b.dataset.k]; setOrigin({name:g[0],lat:g[1],lon:g[2]},""); closeSheet(); });
+  $("gpsBtn").onclick=()=>{ closeSheet(); locate(); };
+}
+$("locBtn").onclick=openLoc;
+
+function setOrigin(o, note){ ORIGIN=o; $("where").textContent=o.name; $("whereNote").textContent=note; SHOW=3; if(CURVES) render(); }
+const inSeoul = (a,o) => a>37.42 && a<37.71 && o>126.76 && o<127.19;
+function nearestGu(a,o){ return GU.reduce((b,g)=>km(a,o,g[1],g[2])<km(a,o,b[1],b[2])?g:b)[0]; }
+function locate(){
+  if(!navigator.geolocation){ setOrigin(DEMO,"· 예시 위치"); return; }
+  $("where").textContent="위치 확인 중"; $("whereNote").textContent="";
+  navigator.geolocation.getCurrentPosition(
+    pos=>{ const a=pos.coords.latitude, o=pos.coords.longitude;
+      if(inSeoul(a,o)) setOrigin({name:"현재 위치 ("+nearestGu(a,o)+")",lat:a,lon:o},"");
+      else setOrigin(DEMO,"· 서울 밖이라 예시 위치"); },
+    ()=>setOrigin(DEMO,"· 위치 권한 없음, 예시 위치"),
+    {enableHighAccuracy:false, timeout:7000, maximumAge:60000});
+}
+
+/* ---------- 시작 ---------- */
+async function compute(){
+  T0 = Date.now();
+  LIVE = await loadLive();
+  const fresh = LIVE && (Date.now()-kstFromStr(LIVE.lastT))/60e3 <= STALE_MIN;
+  MODE = fresh ? "live" : "stat";
+  const slot = slotAt(T0);
+  POST = posteriorL(fresh ? LIVE.state : null, slot);
+  CURVES = POST.nodes.map(nd => H.map((h,i)=>availCurve(i, fresh ? LIVE.state[i] : null, nd.L, T0)));
+  renderStatus();
+  if(ORIGIN) render();
+}
+setOrigin(DEMO,"· 위치 확인 중");
+locate();
+compute();
+setInterval(compute, 5*60e3);   // 5분마다 새로 받기
+})();
+</script>
+</body>
+</html>
