@@ -120,6 +120,9 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 
 .skeleton{height:150px;border-radius:16px;background:var(--soft);margin-bottom:10px;animation:pulse 1.2s infinite}
 @keyframes pulse{50%{opacity:.55}}
+/* 태블릿·PC: 같은 배치를 크게 */
+@media (min-width:700px){.wrap,.sheet .in{zoom:1.4}}
+@media (min-width:1100px){.wrap,.sheet .in{zoom:1.6}}
 </style>
 </head>
 <body>
@@ -447,8 +450,10 @@ async function compute(){
   renderStatus();
   if(ORIGIN) render();
 }
-setOrigin(DEMO,"· 위치 확인 중");
-locate();
+const GU0 = new URLSearchParams(location.search).get("gu");   // 시연용: ?gu=강남구 면 GPS 없이 그 구에서 시작
+const g0 = GU.find(g => g[0] === GU0);
+if (g0) setOrigin({name:g0[0], lat:g0[1], lon:g0[2]}, "");
+else { setOrigin(DEMO,"· 위치 확인 중"); locate(); }
 compute();
 setInterval(compute, 5*60e3);
 $("refreshBtn").onclick = async () => { const b=$("refreshBtn"); if(b.classList.contains("spin")) return;
